@@ -4,345 +4,77 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Invoice Management Dashboard</title>
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="style.css" />
+    
   </head>
   <body>
-    <!-- Header -->
-    <div class="header">
-      <h1>Invoice Management</h1>
-      <p>Manage and track all your invoices in one place</p>
-    </div>
-
-    <!-- Main Container -->
-    <div class="container">
-      <!-- Sidebar -->
-      <aside class="sidebar">
-        <h3>Filters</h3>
-
-        <div class="filter-group">
-          <div style="margin-bottom: 1rem">
-            <label
-              style="
-                margin-bottom: 0.5rem;
-                display: block;
-                color: var(--text-secondary);
-                font-size: 0.85rem;
-                font-weight: 500;
-              "
-              >Status</label
-            >
-          </div>
-          <label>
-            <input type="checkbox" checked />
-            All Invoices
-          </label>
-          <label>
-            <input type="checkbox" checked />
-            Paid
-          </label>
-          <label>
-            <input type="checkbox" checked />
-            Pending
-          </label>
-          <label>
-            <input type="checkbox" checked />
-            Overdue
-          </label>
-        </div>
-
-        <div class="filter-group">
-          <label
-            style="
-              margin-bottom: 0.75rem;
-              display: block;
-              color: var(--text-secondary);
-              font-size: 0.85rem;
-              font-weight: 500;
-            "
-            >Amount Range</label
-          >
-          <input type="range" min="0" max="50000" value="25000" />
-          <div class="range-labels">
-            <span>$0</span>
-            <span>$50,000</span>
+    <header class="header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-icon material-symbols-outlined" aria-hidden="true">receipt_long</span>
+          <div>
+            <h1>Invoice Management</h1>
+            <p>Manage and track all your invoices in one place</p>
           </div>
         </div>
-
-        <button class="reset-btn">Reset Filters</button>
-      </aside>
-
-      <!-- Main Content -->
-      <div class="main-content">
-        <!-- Metrics -->
-        <div class="metrics-grid">
-          <div class="metric-card">
-            <div class="metric-label">Total Revenue</div>
-            <div class="metric-value">$84,500</div>
-            <div class="metric-change">↑ 12% from last month</div>
-          </div>
-          <div class="metric-card success">
-            <div class="metric-label">Total Paid</div>
-            <div class="metric-value">$62,340</div>
-            <div class="metric-change">18 invoices received</div>
-          </div>
-          <div class="metric-card warning">
-            <div class="metric-label">Pending Invoices</div>
-            <div class="metric-value">$18,200</div>
-            <div class="metric-change">7 awaiting payment</div>
-          </div>
-          <div class="metric-card danger">
-            <div class="metric-label">Overdue Invoices</div>
-            <div class="metric-value">$3,960</div>
-            <div class="metric-change">3 overdue invoices</div>
-          </div>
-        </div>
-
-        <!-- Search and List -->
-        <div>
-          <div class="search-container">
-            <div class="search-bar">
-              <span>🔍</span>
-              <input
-                type="text"
-                placeholder="Search invoices, clients, or amounts..."
-              />
-            </div>
-          </div>
-
-          <div class="invoice-list">
-            <!-- Invoice 1 -->
-            <div class="invoice-item">
-              <div class="invoice-info">
-                <div class="invoice-meta">
-                  <div class="invoice-header">
-                    <span class="invoice-id">INV-2024-001</span>
-                  </div>
-                  <div class="invoice-client">Acme Corporation</div>
-                  <div class="invoice-dates">
-                    <span>📅 Dec 1, 2024</span>
-                    <span>📆 Due: Dec 15, 2024</span>
-                  </div>
-                </div>
-              </div>
-              <div class="invoice-right">
-                <span class="status-badge status-paid">Paid</span>
-                <div class="invoice-amount">$12,500</div>
-              </div>
-            </div>
-
-            <!-- Invoice 2 -->
-            <div class="invoice-item">
-              <div class="invoice-info">
-                <div class="invoice-meta">
-                  <div class="invoice-header">
-                    <span class="invoice-id">INV-2024-002</span>
-                  </div>
-                  <div class="invoice-client">TechHub Industries</div>
-                  <div class="invoice-dates">
-                    <span>📅 Dec 5, 2024</span>
-                    <span>📆 Due: Dec 20, 2024</span>
-                  </div>
-                </div>
-              </div>
-              <div class="invoice-right">
-                <span class="status-badge status-pending">Pending</span>
-                <div class="invoice-amount">$8,750</div>
-              </div>
-            </div>
-
-            <!-- Invoice 3 -->
-            <div class="invoice-item">
-              <div class="invoice-info">
-                <div class="invoice-meta">
-                  <div class="invoice-header">
-                    <span class="invoice-id">INV-2024-003</span>
-                  </div>
-                  <div class="invoice-client">Global Solutions Ltd</div>
-                  <div class="invoice-dates">
-                    <span>📅 Nov 28, 2024</span>
-                    <span>📆 Due: Dec 10, 2024</span>
-                  </div>
-                </div>
-              </div>
-              <div class="invoice-right">
-                <span class="status-badge status-overdue">Overdue</span>
-                <div class="invoice-amount">$3,960</div>
-              </div>
-            </div>
-
-            <!-- Invoice 4 -->
-            <div class="invoice-item">
-              <div class="invoice-info">
-                <div class="invoice-meta">
-                  <div class="invoice-header">
-                    <span class="invoice-id">INV-2024-004</span>
-                  </div>
-                  <div class="invoice-client">Prime Resources</div>
-                  <div class="invoice-dates">
-                    <span>📅 Nov 30, 2024</span>
-                    <span>📆 Due: Dec 13, 2024</span>
-                  </div>
-                </div>
-              </div>
-              <div class="invoice-right">
-                <span class="status-badge status-paid">Paid</span>
-                <div class="invoice-amount">$15,890</div>
-              </div>
-            </div>
-
-            <!-- Invoice 5 -->
-            <div class="invoice-item">
-              <div class="invoice-info">
-                <div class="invoice-meta">
-                  <div class="invoice-header">
-                    <span class="invoice-id">INV-2024-005</span>
-                  </div>
-                  <div class="invoice-client">NextGen Consulting</div>
-                  <div class="invoice-dates">
-                    <span>📅 Dec 8, 2024</span>
-                    <span>📆 Due: Dec 22, 2024</span>
-                  </div>
-                </div>
-              </div>
-              <div class="invoice-right">
-                <span class="status-badge status-pending">Pending</span>
-                <div class="invoice-amount">$22,400</div>
-              </div>
-            </div>
-
-            <!-- Invoice 6 -->
-            <div class="invoice-item">
-              <div class="invoice-info">
-                <div class="invoice-meta">
-                  <div class="invoice-header">
-                    <span class="invoice-id">INV-2024-006</span>
-                  </div>
-                  <div class="invoice-client">Digital Innovations</div>
-                  <div class="invoice-dates">
-                    <span>📅 Dec 10, 2024</span>
-                    <span>📆 Due: Dec 25, 2024</span>
-                  </div>
-                </div>
-              </div>
-              <div class="invoice-right">
-                <span class="status-badge status-paid">Paid</span>
-                <div class="invoice-amount">$31,000</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Detail Panel -->
-        <div class="detail-panel">
-          <div class="detail-title">Invoice Details - INV-2024-001</div>
-          <div class="detail-header">
-            <div>
-              <div class="detail-row">
-                <span class="detail-label">Invoice Number</span>
-                <span class="detail-value">INV-2024-001</span>
-              </div>
-              <div class="detail-row">
-                <span class="detail-label">Client</span>
-                <span class="detail-value">Acme Corporation</span>
-              </div>
-              <div class="detail-row">
-                <span class="detail-label">Email</span>
-                <span class="detail-value">contact@acme.com</span>
-              </div>
-            </div>
-            <div>
-              <div class="detail-row">
-                <span class="detail-label">Issue Date</span>
-                <span class="detail-value">December 1, 2024</span>
-              </div>
-              <div class="detail-row">
-                <span class="detail-label">Due Date</span>
-                <span class="detail-value">December 15, 2024</span>
-              </div>
-              <div class="detail-row">
-                <span class="detail-label">Status</span>
-                <span class="detail-value"
-                  ><span class="status-badge status-paid">Paid</span></span
-                >
-              </div>
-            </div>
-          </div>
-
-          <!-- Line Items -->
-          <div class="line-items">
-            <h4>Invoice Items</h4>
-            <div class="line-item-header">
-              <span>Description</span>
-              <span>Quantity</span>
-              <span>Unit Price</span>
-              <span>Amount</span>
-            </div>
-            <div class="line-item">
-              <span>Professional Services - Consultation</span>
-              <span>8</span>
-              <span>$150.00</span>
-              <span>$1,200.00</span>
-            </div>
-            <div class="line-item">
-              <span>Software License - Annual</span>
-              <span>1</span>
-              <span>$10,000.00</span>
-              <span>$10,000.00</span>
-            </div>
-            <div class="line-item">
-              <span>Support & Maintenance</span>
-              <span>1</span>
-              <span>$1,300.00</span>
-              <span>$1,300.00</span>
-            </div>
-          </div>
-
-          <!-- Totals -->
-          <div
-            style="
-              margin-top: 2rem;
-              padding-top: 2rem;
-              border-top: 1px solid var(--border);
-              display: grid;
-              grid-template-columns: 1fr auto;
-              gap: 2rem;
-            "
-          >
-            <div></div>
-            <div style="min-width: 300px">
-              <div class="detail-row">
-                <span class="detail-label">Subtotal</span>
-                <span class="detail-value">$12,500.00</span>
-              </div>
-              <div class="detail-row">
-                <span class="detail-label">Tax (10%)</span>
-                <span class="detail-value">$1,250.00</span>
-              </div>
-              <div
-                class="detail-row"
-                style="
-                  font-weight: 700;
-                  font-size: 1.1rem;
-                  border: none;
-                  padding: 1rem 0;
-                  margin-top: 0.5rem;
-                "
-              >
-                <span>Total</span>
-                <span>$13,750.00</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Actions -->
-          <div class="action-buttons">
-            <button class="btn btn-primary">📥 Download PDF</button>
-            <button class="btn btn-primary">📧 Send Reminder</button>
-            <button class="btn btn-secondary">📝 Edit Invoice</button>
-            <button class="btn btn-secondary">🗑️ Delete</button>
-          </div>
-        </div>
+        <button class="btn btn-primary" data-action="new"><span class="material-symbols-outlined" aria-hidden="true">add</span> New invoice</button>
       </div>
-    </div>
+    </header>
+    <main class="container">
+      <!-- Responsive filter sidebar -->
+      <aside class="sidebar" aria-labelledby="filter-title">
+        <h2 id="filter-title"><span class="material-symbols-outlined" aria-hidden="true">filter_list</span> Filters</h2>
+        <fieldset class="filter-group">
+          <legend>Status</legend>
+          <label><input type="checkbox" id="all" checked /> All invoices</label>
+          <label><input type="checkbox" name="status" value="paid" checked /> Paid</label>
+          <label><input type="checkbox" name="status" value="pending" checked /> Pending</label>
+          <label><input type="checkbox" name="status" value="overdue" checked /> Overdue</label>
+        </fieldset>
+        <div class="filter-group">
+          <label for="amount">Maximum amount</label>
+          <output id="amount-value" for="amount">$50,000</output>
+          <input id="amount" type="range" min="0" max="50000" step="1" value="50000" />
+          <div class="range-labels"><span>$0</span><span id="range-max">$50,000</span></div>
+        </div>
+        <button class="btn btn-secondary reset-btn" data-action="reset"><span class="material-symbols-outlined" aria-hidden="true">restart_alt</span> Reset filters</button>
+      </aside>
+      <div class="main-content">
+        <section aria-label="Invoice overview">
+          <div class="metrics-grid" id="metrics"></div>
+          <p class="muted overview-note">Overview of all loaded invoices · Historical demo records</p>
+        </section>
+        <section aria-labelledby="list-title">
+          <div class="section-heading">
+            <h2 id="list-title">Invoices</h2>
+            <button class="btn btn-secondary" data-action="export"><span class="material-symbols-outlined" aria-hidden="true">download</span> Export CSV</button>
+          </div>
+          <div class="search-container">
+            <label class="search-bar"><span class="material-symbols-outlined" aria-hidden="true">search</span><input id="search" type="search" aria-label="Search invoices" placeholder="Search invoices, clients or amounts…" /></label>
+            <select id="sort" aria-label="Sort invoices">
+              <option value="original">Original order</option>
+              <option value="recent">Newest issued</option>
+              <option value="due">Earliest due</option>
+              <option value="high">Highest amount</option>
+              <option value="low">Lowest amount</option>
+              <option value="client">Client A–Z</option>
+            </select>
+          </div>
+          <p id="count" class="muted result-count" aria-live="polite"></p>
+          <div class="invoice-list" id="invoice-list"></div>
+        </section>
+        <section class="detail-panel" id="detail" aria-label="Invoice details"></section>
+        <footer class="muted footer">Portfolio demonstration · No payments or emails are processed.</footer>
+      </div>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="section-heading"><h2 id="dialog-title"></h2><button class="icon-button" data-action="close" aria-label="Close dialog"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <p id="notice" role="status" class="toast" hidden></p>
+
+    <script src="./data.js" defer></script>
+    <script src="./invoice.js" defer></script>
   </body>
 </html>
